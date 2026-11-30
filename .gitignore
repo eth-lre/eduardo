@@ -1,0 +1,5 @@
+.DS_Store
+.idea/
+grant_docs_hidden/
+node_modules/
+*.log

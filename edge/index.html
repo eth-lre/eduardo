@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>On-Device Tutoring — Eduardo</title>
+  <meta name="description" content="Eduardo Edge Inference Tutoring API: 2B-4B multimodal Socratic tutors running 100% offline on 8 GB RAM laptops, tablets, and mobile devices.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23181818'/%3E%3Crect x='15' y='16' width='34' height='6' rx='1.5' fill='%23ffffff'/%3E%3Crect x='15' y='29' width='24' height='6' rx='1.5' fill='%23ffffff' opacity='.75'/%3E%3Crect x='15' y='42' width='14' height='6' rx='1.5' fill='%230155bf'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="../" class="brand">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="3.5" rx="1" fill="#181818"/>
+          <rect x="2" y="10.25" width="14" height="3.5" rx="1" fill="#181818" opacity="0.65"/>
+          <rect x="2" y="16.5" width="8" height="3.5" rx="1" fill="#0155bf"/>
+        </svg>
+        <span>Eduardo</span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
+      <nav class="nav" id="mainNav" aria-label="Primary">
+        <a href="../tutoring/">Tutoring</a>
+        <a href="../benchmarking/">Benchmarks</a>
+        <a href="./" class="active">On-Device</a>
+        <a href="../assessment/">Assessment</a>
+        <a href="../research/">Research</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="page-header">
+      <div class="wrap">
+        <a href="../" class="back-link">&larr; Eduardo</a>
+        <p class="eyebrow">03 &middot; Edge Inference &middot; Local AI Stack</p>
+        <h1>On-Device Tutoring</h1>
+        <p class="lead">
+          The same Socratic, question-asking tutoring philosophy as our cloud API &mdash; never a homework
+          solver &mdash; running completely offline on everyday school laptops, tablets, and mobile devices.
+        </p>
+        <div class="actions-left">
+          <a href="../research/?topic=edge#contact" class="btn btn-dark">Pilot Offline Tutoring</a>
+          <a href="../tutoring/" class="btn">Compare Cloud Tutoring API &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hardware Target Specs -->
+    <section class="block" style="padding-top:0;border-top:none;">
+      <div class="wrap-wide">
+        <div class="facts-row">
+          <div>
+            <div class="fact-val tabular">2B&ndash;4B</div>
+            <div class="fact-lbl">Compact model target</div>
+          </div>
+          <div>
+            <div class="fact-val tabular">8 GB RAM</div>
+            <div class="fact-lbl">Runs on standard school laptops</div>
+          </div>
+          <div>
+            <div class="fact-val">Multimodal</div>
+            <div class="fact-lbl">Text + photos of worksheets &amp; diagrams</div>
+          </div>
+          <div>
+            <div class="fact-val tabular">100% Offline</div>
+            <div class="fact-lbl">Quantized for tablets &amp; mobile too</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Local AI Stack -->
+    <section class="block">
+      <div class="wrap">
+        <p class="eyebrow">Advantages of a Local AI Stack</p>
+        <h2>Private, equitable, and sovereign by default.</h2>
+        <p>
+          Bringing tutoring onto the student&rsquo;s own device removes the biggest barriers schools and
+          families face when adopting AI.
+        </p>
+
+        <ul class="clean-list" style="margin-top:1.5rem;">
+          <li>
+            <h3>Privacy by design</h3>
+            <p class="small" style="margin:0;">
+              Every question, mistake, and photographed worksheet stays strictly on the student&rsquo;s device.
+              Zero external data transfer simplifies GDPR compliance and minor protection from day one.
+            </p>
+          </li>
+          <li>
+            <h3>No internet needed</h3>
+            <p class="small" style="margin:0;">
+              Works in complete offline settings: air-gapped exam-prep rooms, restricted school networks,
+              rural schools, and home study without reliable Wi-Fi.
+            </p>
+          </li>
+          <li>
+            <h3>Zero costs for users</h3>
+            <p class="small" style="margin:0;">
+              No per-token cloud fees, no paywalls, and no usage limits. Once installed on existing 8 GB
+              laptops, tablets, or phones, students learn at zero marginal cost.
+            </p>
+          </li>
+          <li>
+            <h3>No &ldquo;Big Brother&rdquo; watching</h3>
+            <p class="small" style="margin:0;">
+              Learners need a safe place to make mistakes without corporate profiling or cloud logging.
+              Local execution gives students and schools full ownership over their learning data.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Classroom Use Cases -->
+    <section class="block">
+      <div class="wrap">
+        <p class="eyebrow">Use Cases</p>
+        <h2>Where offline edge tutoring fits.</h2>
+        <div class="two-col" style="margin-top:1.25rem;">
+          <div>
+            <h3>School-issued laptops (8 GB RAM)</h3>
+            <p class="small">
+              Runs locally alongside classroom exercises so students get Socratic hints and follow-up
+              questions without ever opening an unrestricted web chatbot.
+            </p>
+          </div>
+          <div>
+            <h3>Tablets &amp; mobile devices (quantized)</h3>
+            <p class="small">
+              Quantized 2B&ndash;4B multimodal models let learners snap a photo of handwritten math or
+              diagrams on a tablet or phone and receive guided hints completely offline.
+            </p>
+          </div>
+        </div>
+
+        <div class="cta-band" style="margin-top:2.5rem;">
+          <p class="eyebrow" style="margin-bottom:0.45rem;">Get in touch</p>
+          <h2>Bringing private, zero-cost AI tutoring to school devices?</h2>
+          <p class="small">
+            Tell us about your school hardware (8 GB laptops, tablets, or restricted networks) and we&rsquo;ll
+            help scope a local, offline tutoring pilot.
+          </p>
+          <div class="actions-left" style="margin-top:0;">
+            <a href="../research/?topic=edge#contact" class="btn btn-dark">Contact us &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap-wide">
+      <div class="footer-grid">
+        <div>
+          <a href="../" class="brand"><span>Eduardo</span></a>
+          <p class="small muted" style="max-width:30ch;margin-top:0.5rem;">
+            Pedagogical AI API and offline open-science stack for schools, universities, and EdTech providers.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul>
+            <li><a href="../tutoring/">Tutoring API</a></li>
+            <li><a href="../benchmarking/">Tutoring Benchmarks</a></li>
+            <li><a href="./">On-Device Tutoring</a></li>
+            <li><a href="../assessment/">Assessment API</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Open Science</h4>
+          <ul>
+            <li><a href="../research/">Publications</a></li>
+            <li><a href="../research/#people">People</a></li>
+            <li><a href="https://github.com/eth-lre/eduardo" target="_blank" rel="noopener">GitHub</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="../research/#contact">Partner / Pilot Inquiry</a></li>
+            <li><a href="https://lre.inf.ethz.ch/" target="_blank" rel="noopener">ETH LRE Lab</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Eduardo &middot; ETH Zurich (LRE Lab)</span>
+        <span>Open-science research initiative</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../data.js"></script>
+  <script src="../app.js"></script>
+</body>
+</html>

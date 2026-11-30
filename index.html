@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eduardo — Pedagogical AI for Education</title>
+  <meta name="description" content="Eduardo is an open-science API and offline on-device AI stack for schools, universities, and EdTech providers, built at ETH Zurich by Jakub Macina and Mrinmaya Sachan.">
+  <meta property="og:title" content="Eduardo — From Solvers to Teachers">
+  <meta property="og:description" content="Open-science tutoring API, MathTutorBench benchmarking, offline on-device tutors, and educational assessment API.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23181818'/%3E%3Crect x='15' y='16' width='34' height='6' rx='1.5' fill='%23ffffff'/%3E%3Crect x='15' y='29' width='24' height='6' rx='1.5' fill='%23ffffff' opacity='.75'/%3E%3Crect x='15' y='42' width='14' height='6' rx='1.5' fill='%230155bf'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./" class="brand">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="3.5" rx="1" fill="#181818"/>
+          <rect x="2" y="10.25" width="14" height="3.5" rx="1" fill="#181818" opacity="0.65"/>
+          <rect x="2" y="16.5" width="8" height="3.5" rx="1" fill="#0155bf"/>
+        </svg>
+        <span>Eduardo</span>
+      </a>
+
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
+
+      <nav class="nav" id="mainNav" aria-label="Primary">
+        <a href="tutoring/">Tutoring</a>
+        <a href="benchmarking/">Benchmarks</a>
+        <a href="edge/">On-Device</a>
+        <a href="assessment/">Assessment</a>
+        <a href="research/">Research</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Minimalist Hero + Signature Eduardo Visual -->
+    <section class="home-hero">
+      <div class="wrap">
+        <div class="hero-visual" aria-hidden="true">
+          <!-- Continuous learning curve (Eduardo) vs. flat understanding (Generic homework solver) -->
+          <svg viewBox="0 0 600 225" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="eduAreaGrad" x1="0" y1="24" x2="0" y2="176" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0155bf" stop-opacity="0.14"/>
+                <stop offset="100%" stop-color="#0155bf" stop-opacity="0.0"/>
+              </linearGradient>
+              <linearGradient id="eduStrokeGrad" x1="68" y1="168" x2="516" y2="38" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#4e8ce0"/>
+                <stop offset="100%" stop-color="#0155bf"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Subtle coordinate frame & horizontal reference guides -->
+            <line x1="68" y1="42" x2="532" y2="42" stroke="#f0f0ed" stroke-width="1"/>
+            <line x1="68" y1="86" x2="532" y2="86" stroke="#f0f0ed" stroke-width="1"/>
+            <line x1="68" y1="130" x2="532" y2="130" stroke="#f0f0ed" stroke-width="1"/>
+            <line x1="68" y1="22" x2="68" y2="178" stroke="#d8d8d4" stroke-width="1.2"/>
+            <line x1="68" y1="178" x2="536" y2="178" stroke="#d8d8d4" stroke-width="1.2"/>
+
+            <!-- Y-axis & X-axis labels -->
+            <text x="20" y="102" text-anchor="middle" transform="rotate(-90 20 102)" fill="#767673" font-family="JetBrains Mono, monospace" font-size="10">Student understanding</text>
+            <text x="300" y="210" text-anchor="middle" fill="#767673" font-family="JetBrains Mono, monospace" font-size="10">Interaction progress &rarr;</text>
+
+            <!-- Soft luminous fill under Eduardo's continuous learning trajectory -->
+            <path d="M68 164 C145 160, 195 138, 268 106 C345 72, 415 44, 514 38 L514 178 L68 178 Z"
+                  fill="url(#eduAreaGrad)"/>
+
+            <!-- Generic homework solver: resolves task immediately, understanding stays completely flat -->
+            <path d="M68 164 L264 164" stroke="#a6a6a1" stroke-width="1.6" stroke-dasharray="4 4"/>
+            <circle cx="264" cy="164" r="4.5" fill="#ffffff" stroke="#8f8f8a" stroke-width="1.6"/>
+            <text x="276" y="160" fill="#767673" font-family="Inter, sans-serif" font-size="11" font-weight="500">Generic solver</text>
+            <text x="276" y="173" fill="#8f8f8a" font-family="JetBrains Mono, monospace" font-size="9.5">task resolved &middot; no learning gain</text>
+
+            <!-- Eduardo: smooth, continuous rise in understanding -->
+            <path d="M68 164 C145 160, 195 138, 268 106 C345 72, 415 44, 514 38"
+                  stroke="url(#eduStrokeGrad)" stroke-width="2.5" stroke-linecap="round"/>
+
+            <!-- Subtle continuous turn markers along the learning curve -->
+            <circle cx="68" cy="164" r="4" fill="#181818"/>
+            <circle cx="176" cy="143" r="3" fill="#ffffff" stroke="#0155bf" stroke-width="1.6"/>
+            <circle cx="288" cy="97" r="3" fill="#ffffff" stroke="#0155bf" stroke-width="1.6"/>
+            <circle cx="402" cy="56" r="3" fill="#ffffff" stroke="#0155bf" stroke-width="1.6"/>
+            <circle cx="514" cy="38" r="5" fill="#0155bf" stroke="#ffffff" stroke-width="1.8"/>
+
+            <!-- Curve micro-annotations -->
+            <text x="166" y="131" text-anchor="end" fill="#6b7fa3" font-family="JetBrains Mono, monospace" font-size="9">probe</text>
+            <text x="278" y="85" text-anchor="end" fill="#4772b8" font-family="JetBrains Mono, monospace" font-size="9">scaffold</text>
+            <text x="392" y="45" text-anchor="end" fill="#0155bf" font-family="JetBrains Mono, monospace" font-size="9">self-correct</text>
+
+            <!-- Eduardo endpoint callout -->
+            <text x="514" y="20" text-anchor="end" fill="#0155bf" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">Eduardo</text>
+
+            <!-- Learning gain vertical indicator on the right -->
+            <line x1="528" y1="42" x2="528" y2="162" stroke="#0155bf" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="2 3"/>
+            <line x1="524" y1="42" x2="532" y2="42" stroke="#0155bf" stroke-opacity="0.55" stroke-width="1.2"/>
+            <line x1="524" y1="162" x2="532" y2="162" stroke="#0155bf" stroke-opacity="0.55" stroke-width="1.2"/>
+            <text x="546" y="102" text-anchor="middle" transform="rotate(-90 546 102)" fill="#0155bf" font-family="JetBrains Mono, monospace" font-size="9.5">learning gain</text>
+
+            <!-- Start & end x-axis ticks -->
+            <text x="68" y="193" text-anchor="middle" fill="#8f8f8a" font-family="JetBrains Mono, monospace" font-size="9.5">problem</text>
+            <text x="514" y="193" text-anchor="middle" fill="#181818" font-family="JetBrains Mono, monospace" font-size="9.5">independent mastery</text>
+          </svg>
+        </div>
+
+        <p class="eyebrow">ETH Zurich &middot; Open Science</p>
+        <h1>Models that teach, not solve.</h1>
+        <p class="lead">
+          Eduardo is an open-science API and offline on-device stack for schools, universities,
+          and EdTech providers &mdash; built upon six years of research</em>.
+        </p>
+
+        <div class="actions">
+          <a href="tutoring/" class="btn btn-dark">Explore Tutoring API</a>
+          <a href="research/#contact" class="btn">Partner with us</a>
+        </div>
+
+        <!-- Quiet single-line credibility strip directly below hero CTAs -->
+        <div class="cred-strip" aria-label="Research and community proof points">
+          <span><strong>#1 Open</strong> on TutorMoments (plain prompt)</span>
+          <span class="cred-sep" aria-hidden="true">&middot;</span>
+          <span><strong>95,000+</strong> model downloads</span>
+          <span class="cred-sep" aria-hidden="true">&middot;</span>
+          <span><strong>280+</strong> MathDial citations</span>
+          <span class="cred-sep" aria-hidden="true">&middot;</span>
+          <span><strong>10+</strong> EMNLP / ACL peer-reviewed papers</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Products Directory (Each opens its own clean page) -->
+    <section class="block" style="padding-top:2.5rem;border-top:none;">
+      <div class="wrap-wide">
+        <div class="product-index">
+          <a href="tutoring/" class="product-tile">
+            <div class="tile-meta">
+              <span>01 &middot; API</span>
+              <span>arXiv:2610.06446</span>
+            </div>
+            <h2 class="tile-title">Tutoring API</h2>
+            <p class="tile-desc">
+              Socratic, scaffolded tutoring from <em>The Assistance Dilemma</em>. Guides learners through
+              productive struggle instead of leaking answers.
+            </p>
+            <div class="tile-foot">
+              <span class="tile-metric">#1 open-weight on TutorMoments &middot; 4&times; faster</span>
+              <span class="tile-arrow">&rarr;</span>
+            </div>
+          </a>
+
+          <a href="benchmarking/" class="product-tile">
+            <div class="tile-meta">
+              <span>02 &middot; Tutoring Benchmark</span>
+              <span>MathTutorBench &middot; EMNLP 2025</span>
+            </div>
+            <h2 class="tile-title">Tutoring Benchmarks</h2>
+            <p class="tile-desc">
+              Open evaluation for AI models in education &mdash; led by <strong>MathTutorBench</strong>.
+              Audits whether any LLM can genuinely teach across subject mastery, student diagnosis, and pedagogy.
+            </p>
+            <div class="tile-foot">
+              <span class="tile-metric">Interactive 28-model leaderboard</span>
+              <span class="tile-arrow">&rarr;</span>
+            </div>
+          </a>
+
+          <a href="edge/" class="product-tile">
+            <div class="tile-meta">
+              <span>03 &middot; Local AI</span>
+              <span>2B&ndash;4B Multimodal</span>
+            </div>
+            <h2 class="tile-title">On-Device Tutoring</h2>
+            <p class="tile-desc">
+              Socratic tutoring running 100% offline on standard 8 GB RAM laptops, tablets, and mobile
+              devices &mdash; private by design, zero cloud cost, no surveillance.
+            </p>
+            <div class="tile-foot">
+              <span class="tile-metric">Offline &middot; Privacy by design &middot; $0/token</span>
+              <span class="tile-arrow">&rarr;</span>
+            </div>
+          </a>
+
+          <a href="assessment/" class="product-tile">
+            <div class="tile-meta">
+              <span>04 &middot; Classification API</span>
+              <span>Grading &amp; Diagnostics</span>
+            </div>
+            <h2 class="tile-title">Assessment API</h2>
+            <p class="tile-desc">
+              A general educational classifier fine-tuned on diverse learning data &mdash; for any classroom
+              classification task, led by rubric grading and student error identification.
+            </p>
+            <div class="tile-foot">
+              <span class="tile-metric">Grading, error tagging &amp; custom classifiers</span>
+              <span class="tile-arrow">&rarr;</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- High-Level Vision & Why Eduardo vs. General Frontier Models -->
+    <section class="block" id="vision">
+      <div class="wrap">
+        <p class="eyebrow">Vision</p>
+        <h2>Education needs AI built as a public good for learning, not repurposed chatbots.</h2>
+        <p>
+          General-purpose models like ChatGPT and Gemini have made leaps in coding and exam solving, yet
+          authentic teaching remains a different problem. Nearly half of student conversations with generic
+          assistants turn into direct answer-seeking &mdash; short-circuiting the productive struggle that
+          builds durable understanding, and leaving behind learners who need structured guidance most.
+        </p>
+        <p>
+          <strong>Eduardo</strong> builds open-science <strong>digital public goods</strong> for education:
+          modular, testable tutoring models, benchmarks, and assessment tools that work across existing
+          learning platforms &mdash; designed to expand equitable access for diverse, multilingual, and
+          under-resourced classrooms without forcing schools or EdTechs to build an AI research lab.
+        </p>
+
+        <p class="eyebrow" style="margin-top:2.25rem;">Why General Models Fall Short in Tutoring</p>
+        <table class="barrier-table">
+          <thead>
+            <tr>
+              <th>Barrier</th>
+              <th>General Frontier Models</th>
+              <th>Eduardo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Solver Bias</td>
+              <td>Leak answers ~30% of the time even when prompted to tutor.</td>
+              <td>#1 open-weight (#3 overall) on TutorMoments under a plain prompt.</td>
+            </tr>
+            <tr>
+              <td>Verbosity &amp; Speed</td>
+              <td>Talk too much and pause 10&ndash;13+ s per turn.</td>
+              <td>177 vs. 992 tokens; 3.2 s median first token (4.1&times; faster).</td>
+            </tr>
+            <tr>
+              <td>Errors vs. Slips</td>
+              <td>Treat careless slips and conceptual gaps the same.</td>
+              <td>Stepwise verification &amp; Assessment API classify exact error types.</td>
+            </tr>
+            <tr>
+              <td>Cost &amp; Privacy</td>
+              <td>Cloud-only fees and external data transfer for minors.</td>
+              <td>Open weights + 2B&ndash;4B offline on-device models at $0 marginal cost.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p class="eyebrow" style="margin-top:2.25rem;">Why Open Science Over Closed Platforms</p>
+        <ul class="clean-list">
+          <li>
+            <h3>Inspectable evidence, not black-box marketing</h3>
+            <p class="small" style="margin:0;">
+              Closed educational initiatives like LearnLM cannot be audited, self-hosted, or integrated into
+              independent school systems. Eduardo&rsquo;s papers, benchmarks, and core models are open and
+              peer-reviewed so educators, policymakers, and researchers can verify real behavior directly.
+            </p>
+          </li>
+          <li>
+            <h3>Augmenting teachers &amp; reaching underserved learners</h3>
+            <p class="small" style="margin:0;">
+              With a projected global shortage of 44 million teachers by 2030 and private one-on-one tutoring
+              out of reach for most families, Eduardo is designed to support routine scaffolding and formative
+              assessment &mdash; keeping human teachers in charge while widening access across languages and
+              low-connectivity regions.
+            </p>
+          </li>
+        </ul>
+
+        <div class="two-col" style="margin:2.25rem 0;padding-top:1.75rem;border-top:1px solid var(--line);">
+          <div>
+            <h3>For Educators &amp; Schools</h3>
+            <p class="small">Socratic tutoring designed to guide reasoning rather than give answers, rubric-aligned grading support, and offline classroom models that protect student privacy.</p>
+          </div>
+          <div>
+            <h3>For Policymakers &amp; Ministries</h3>
+            <p class="small">Independent tutoring benchmarks for evidence-based procurement, digital public goods, and sovereign open infrastructure without vendor lock-in.</p>
+          </div>
+          <div>
+            <h3>For Researchers</h3>
+            <p class="small">Open-weight tutoring checkpoints, teacher-grounded datasets, reproducible evaluation suites, and a shared testbed bridging NLP and learning sciences.</p>
+          </div>
+          <div>
+            <h3>For EdTech Providers</h3>
+            <p class="small">Modular, interoperable pedagogical APIs and edge models that let product teams integrate validated tutoring without building an alignment team from scratch.</p>
+          </div>
+        </div>
+
+        <div class="cta-band" style="margin-top:2rem;">
+          <p class="eyebrow" style="margin-bottom:0.45rem;">Get in touch</p>
+          <h2>Exploring pedagogical AI for your institution or product?</h2>
+          <p class="small">
+            Start with a focused 20-minute conversation &mdash; we can walk through open weights,
+            share classroom transcripts, or scope a pilot or benchmark audit together.
+          </p>
+          <div class="actions-left" style="margin-top:0;">
+            <a href="research/#contact" class="btn btn-dark">Contact us &rarr;</a>
+            <a href="research/" class="btn">Read papers</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap-wide">
+      <div class="footer-grid">
+        <div>
+          <a href="./" class="brand" style="margin-bottom:0.65rem;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="3.5" rx="1" fill="#181818"/>
+              <rect x="2" y="10.25" width="14" height="3.5" rx="1" fill="#181818" opacity="0.65"/>
+              <rect x="2" y="16.5" width="8" height="3.5" rx="1" fill="#0155bf"/>
+            </svg>
+            <span>Eduardo</span>
+          </a>
+          <p class="small muted" style="max-width:30ch;margin-top:0.5rem;">
+            Pedagogical AI API and offline open-science stack for schools, universities, and EdTech providers.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul>
+            <li><a href="tutoring/">Tutoring API</a></li>
+            <li><a href="benchmarking/">Tutoring Benchmarks</a></li>
+            <li><a href="edge/">On-Device Tutoring</a></li>
+            <li><a href="assessment/">Assessment API</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Open Science</h4>
+          <ul>
+            <li><a href="research/">Publications</a></li>
+            <li><a href="research/#people">People</a></li>
+            <li><a href="https://github.com/eth-lre/eduardo" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://huggingface.co/eth-nlped/Eduardo-27b" target="_blank" rel="noopener">Hugging Face</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="research/#contact">Partner / Pilot Inquiry</a></li>
+            <li><a href="https://lre.inf.ethz.ch/" target="_blank" rel="noopener">ETH LRE Lab</a></li>
+            <li><a href="https://macina.sk" target="_blank" rel="noopener">Jakub Macina</a></li>
+            <li><a href="http://www.mrinmaya.io/" target="_blank" rel="noopener">Mrinmaya Sachan</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Eduardo &middot; ETH Zurich (LRE Lab)</span>
+        <span>Open-science research initiative</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

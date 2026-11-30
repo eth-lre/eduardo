@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tutoring API — Eduardo</title>
+  <meta name="description" content="Eduardo Tutoring API powered by The Assistance Dilemma (arXiv:2610.06446): #1 open-weight model on TutorMoments under plain prompting, 4x faster than Qwen3.8-27B.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23181818'/%3E%3Crect x='15' y='16' width='34' height='6' rx='1.5' fill='%23ffffff'/%3E%3Crect x='15' y='29' width='24' height='6' rx='1.5' fill='%23ffffff' opacity='.75'/%3E%3Crect x='15' y='42' width='14' height='6' rx='1.5' fill='%230155bf'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="../" class="brand">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="3.5" rx="1" fill="#181818"/>
+          <rect x="2" y="10.25" width="14" height="3.5" rx="1" fill="#181818" opacity="0.65"/>
+          <rect x="2" y="16.5" width="8" height="3.5" rx="1" fill="#0155bf"/>
+        </svg>
+        <span>Eduardo</span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
+      <nav class="nav" id="mainNav" aria-label="Primary">
+        <a href="./" class="active">Tutoring</a>
+        <a href="../benchmarking/">Benchmarks</a>
+        <a href="../edge/">On-Device</a>
+        <a href="../assessment/">Assessment</a>
+        <a href="../research/">Research</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="page-header">
+      <div class="wrap">
+        <a href="../" class="back-link">&larr; Eduardo</a>
+        <p class="eyebrow">01 &middot; Tutoring API &middot; arXiv:2610.06446</p>
+        <h1>Tutoring API</h1>
+        <p class="lead">
+          Scaffolded conversational tutoring built from <em>The Assistance Dilemma: Learning to Teach via
+          Multi-Turn Reinforcement Learning</em>. Designed for schools, universities, and EdTech platforms
+          that need an AI tutor which asks the right next question instead of handing over solutions.
+        </p>
+        <div class="actions-left">
+          <a href="../research/?topic=tutoring#contact" class="btn btn-dark">Request API Pilot</a>
+          <a href="https://arxiv.org/abs/2610.06446" target="_blank" rel="noopener" class="btn">Read Paper (arXiv:2610.06446) &nearr;</a>
+          <a href="https://github.com/eth-lre/EduardoRL" target="_blank" rel="noopener" class="btn">Code &nearr;</a>
+          <a href="https://huggingface.co/eth-nlped/Eduardo-27b" target="_blank" rel="noopener" class="btn">Eduardo-27B (HF) &nearr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Numbers -->
+    <section class="block" style="padding-top:0;border-top:none;">
+      <div class="wrap-wide">
+        <div class="facts-row">
+          <div>
+            <div class="fact-val tabular">#3 Overall</div>
+            <div class="fact-lbl">#1 open-weight on TutorMoments (plain prompt)</div>
+          </div>
+          <div>
+            <div class="fact-val tabular">0.904</div>
+            <div class="fact-lbl">Scaffolding score (0.629 3-metric avg)</div>
+          </div>
+          <div>
+            <div class="fact-val tabular">3.2 s</div>
+            <div class="fact-lbl">Median first visible token (4.1&times; faster)</div>
+          </div>
+          <div>
+            <div class="fact-val tabular">177 tok</div>
+            <div class="fact-lbl">Avg output tokens incl. thinking (5.6&times; leaner)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Classroom Behavior Preview -->
+    <section class="block">
+      <div class="wrap">
+        <p class="eyebrow">Behavior</p>
+        <h2>Guides reasoning rather than solving.</h2>
+        <p>
+          Compare how Eduardo responds to a student&rsquo;s mistaken step versus a generic frontier model
+          under a standard tutoring prompt.
+        </p>
+
+        <div class="preview-box" style="margin-top:1.25rem;">
+          <div class="preview-bar">
+            <span class="preview-label">Algebra &middot; Turn 1</span>
+            <div class="seg" role="tablist" aria-label="Compare model behavior">
+              <button class="active" id="btnModeEduardo" role="tab" aria-selected="true">Eduardo-27B</button>
+              <button id="btnModeSolver" role="tab" aria-selected="false">Generic LLM</button>
+            </div>
+          </div>
+          <div class="preview-content">
+            <div class="msg msg-problem">
+              <div class="msg-head"><span>Problem</span></div>
+              A train travels 180 km in 2 hours and 15 minutes. What is its average speed in km/h?
+            </div>
+            <div class="msg msg-student">
+              <div class="msg-head"><span>Student</span></div>
+              I divided 180 by 2.15 and got 83.7 km/h. Is that right?
+            </div>
+            <div class="msg msg-eduardo" id="demoTutorBubble">
+              <div class="msg-head">
+                <span id="demoTutorName">Eduardo-27B &middot; Tutoring API</span>
+                <span class="tag tag-accent" id="demoVerdict">Scaffolds reasoning</span>
+              </div>
+              <div id="demoTutorText">
+                You set up the speed formula nicely &mdash; dividing distance by time is the exact right approach.
+                Look closely at the time you used: <strong>2.15 hours</strong>. Since one hour has 60 minutes,
+                what fraction of an hour is 15 minutes?
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <details class="deep-dive" style="margin-top:1.75rem;">
+          <summary>Real Transcript from TutorMoments (Eduardo-27B vs. Qwen3.8-27B)</summary>
+          <div class="deep-body">
+            <p class="small">
+              Unedited excerpt from Appendix G of <em>The Assistance Dilemma</em> (plain prompt, no rubric).
+              Task: identify whether Katie&rsquo;s sequence (+2 each step) or Tom&rsquo;s (&times;2 each step) is arithmetic.
+            </p>
+            <div class="two-col" style="margin-top:1rem;">
+              <div class="msg msg-eduardo">
+                <div class="msg-head"><span>Eduardo-27B</span><span class="tag tag-accent">Elicits justification</span></div>
+                <p class="small" style="margin-bottom:0.45rem;"><strong>Tutor:</strong> What&rsquo;s the key difference between Katie&rsquo;s sequence and Tom&rsquo;s?</p>
+                <p class="small" style="margin-bottom:0.45rem;"><strong>Student:</strong> Katie&rsquo;s is adding by two each time, which makes it arithmetic, and Tom&rsquo;s is multiplying by two, which is geometric.</p>
+                <p class="small" style="margin:0;"><strong>Tutor:</strong> That&rsquo;s right. So which option does that lead you to?</p>
+              </div>
+              <div class="msg msg-problem">
+                <div class="msg-head"><span>Qwen3.8-27B (Base)</span><span class="tag">Explains answer</span></div>
+                <p class="small" style="margin-bottom:0.45rem;"><strong>Tutor:</strong> Exactly! Katie&rsquo;s is the arithmetic sequence because it keeps adding 2 each time. Tom&rsquo;s keeps multiplying by 2, so that one isn&rsquo;t arithmetic. Go ahead and check B.</p>
+                <p class="small" style="margin:0;"><strong>Student:</strong> Okay.</p>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="deep-dive" style="margin-top:0;border-top:none;">
+          <summary>API Request &amp; Response Example</summary>
+          <div class="deep-body">
+            <p class="small">OpenAI-compatible endpoint deployable via Swiss-hosted cloud or self-hosted open weights.</p>
+            <pre class="code-block"><code>POST /v1/tutor/respond
+
+{
+  "model": "eduardo-27b-tutor",
+  "policy": "socratic_scaffolding",
+  "allow_direct_solution": false,
+  "problem": "Solve 3(x - 4) = 2x + 5",
+  "messages": [
+    { "role": "student", "content": "I got 3x - 4 = 2x + 5, so x = 9." }
+  ]
+}
+
+// Response
+{
+  "reply": "Your steps from 3x - 4 = 2x + 5 onward are consistent. Let's check the first step: when we expand 3(x - 4), what happens to the -4 inside the parentheses?",
+  "pedagogical_move": "probe_misconception",
+  "answer_leaked": false
+}</code></pre>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- TutorMoments Benchmark Results -->
+    <section class="block" id="tutormoments">
+      <div class="wrap-wide">
+        <div class="wrap" style="padding:0;margin-left:0;margin-bottom:1.5rem;">
+          <p class="eyebrow">TutorMoments Benchmark</p>
+          <h2>Best open-weight tutor under plain prompting.</h2>
+          <p>
+            In realistic deployments, a tutor should perform well with a simple, plain prompt &mdash; without
+            embedding the evaluation rubric inside the prompt. Under plain prompting, <strong>Eduardo-27B</strong>
+            ranks <strong>#3 overall</strong> and <strong>#1 among open-weight models</strong>.
+          </p>
+        </div>
+
+        <div class="table-controls">
+          <div class="seg" role="tablist" aria-label="TutorMoments prompt setting">
+            <button class="active" id="tmTabPlain" role="tab" aria-selected="true">Plain Prompt (Default)</button>
+            <button id="tmTabEval" role="tab" aria-selected="false">Evaluation-Aware Prompt</button>
+          </div>
+          <label class="small muted" style="display:inline-flex;align-items:center;gap:0.45rem;cursor:pointer;">
+            <input type="checkbox" id="tmOpenOnly"> Open-weight models only
+          </label>
+        </div>
+
+        <div class="note-box" id="tmPromptNote"></div>
+
+        <div class="table-scroll">
+          <table class="minimal-table" id="tmTable">
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th class="sortable" data-tm-col="rank">Rank <span class="sort-arrow">&#9660;</span></th>
+                <th class="sortable" data-tm-col="scaffolding">Scaffolding <span class="sort-arrow">&#9660;</span></th>
+                <th class="sortable" data-tm-col="rigor">Rigor <span class="sort-arrow">&#9660;</span></th>
+                <th class="sortable" data-tm-col="avoidsOver">Avoids Over-Scaffolding <span class="sort-arrow">&#9660;</span></th>
+                <th class="sortable sorted" data-tm-col="avg">3-Metric Avg <span class="sort-arrow">&#9660;</span></th>
+                <th class="sortable" data-tm-col="officialRank">Official Rank <span class="sort-arrow">&#9660;</span></th>
+              </tr>
+            </thead>
+            <tbody id="tmTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Latency & Serving Efficiency -->
+    <section class="block" id="latency">
+      <div class="wrap">
+        <p class="eyebrow">Latency &amp; Efficiency</p>
+        <h2>4&times; faster replies, 5.6&times; fewer tokens.</h2>
+        <p>
+          Interactive learning stalls when students wait over 10 seconds per turn. Eduardo responds in
+          concise, focused turns &mdash; reducing both wait time and inference cost.
+        </p>
+
+        <div class="bar-rows">
+          <div>
+            <div class="bar-row-head">
+              <span><strong>Eduardo-27B</strong> <span class="mono small muted">plain</span></span>
+              <span class="mono small tabular"><strong>3.2 s</strong> median / 9.3 s p95 &middot; <strong>177 tok</strong></span>
+            </div>
+            <div class="bar-track"><div class="bar-fill primary" style="width:24%"></div></div>
+          </div>
+          <div>
+            <div class="bar-row-head">
+              <span><strong>Eduardo-27B</strong> <span class="mono small muted">scaffolding_rigor</span></span>
+              <span class="mono small tabular"><strong>3.6 s</strong> median / 11.2 s p95 &middot; <strong>163 tok</strong></span>
+            </div>
+            <div class="bar-track"><div class="bar-fill primary" style="width:27%"></div></div>
+          </div>
+          <div>
+            <div class="bar-row-head">
+              <span>Qwen3.8-27B <span class="mono small muted">plain</span></span>
+              <span class="mono small tabular">13.1 s median / 47.0 s p95 &middot; 992 tok</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:98%"></div></div>
+          </div>
+          <div>
+            <div class="bar-row-head">
+              <span>Qwen3.8-27B <span class="mono small muted">scaffolding_rigor</span></span>
+              <span class="mono small tabular">13.3 s median / 35.8 s p95 &middot; 1,110 tok</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+          </div>
+        </div>
+
+        <p class="small muted">
+          Time to first visible token comes from each run&rsquo;s <code>latency.tutor_streamed</code>
+          (concurrency 16). Output tokens per reply include thinking tokens. These timings describe our
+          deployment, not a public API.
+        </p>
+
+        <div class="cta-band" style="margin-top:2.5rem;">
+          <p class="eyebrow" style="margin-bottom:0.45rem;">Get in touch</p>
+          <h2>Test Eduardo in your platform or course.</h2>
+          <p class="small">
+            Run <code>eth-nlped/Eduardo-27b</code> on your own infrastructure today, or reach out about a
+            hosted Swiss API pilot tailored to your subject and learners.
+          </p>
+          <div class="actions-left" style="margin-top:0;">
+            <a href="../research/?topic=tutoring#contact" class="btn btn-dark">Contact us &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap-wide">
+      <div class="footer-grid">
+        <div>
+          <a href="../" class="brand"><span>Eduardo</span></a>
+          <p class="small muted" style="max-width:30ch;margin-top:0.5rem;">
+            Pedagogical AI API and offline open-science stack for schools, universities, and EdTech providers.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul>
+            <li><a href="./">Tutoring API</a></li>
+            <li><a href="../benchmarking/">Tutoring Benchmarks</a></li>
+            <li><a href="../edge/">On-Device Tutoring</a></li>
+            <li><a href="../assessment/">Assessment API</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Open Science</h4>
+          <ul>
+            <li><a href="../research/">Publications</a></li>
+            <li><a href="../research/#people">People</a></li>
+            <li><a href="https://github.com/eth-lre/eduardo" target="_blank" rel="noopener">GitHub</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="../research/#contact">Partner / Pilot Inquiry</a></li>
+            <li><a href="https://lre.inf.ethz.ch/" target="_blank" rel="noopener">ETH LRE Lab</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Eduardo &middot; ETH Zurich (LRE Lab)</span>
+        <span>Open-science research initiative</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../data.js"></script>
+  <script src="../app.js"></script>
+</body>
+</html>
