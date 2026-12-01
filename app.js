@@ -134,12 +134,12 @@
       if (tmPromptNote) {
         if (tmMode === "plain") {
           tmPromptNote.innerHTML =
-            "<strong>Plain prompt (default &mdash; what matters):</strong> Evaluates intrinsic tutoring quality with a simple prompt, without disclosing the rubric. " +
+            "<strong>Out-of-the-box (plain prompt &mdash; what matters in practice):</strong> Uses a simple default tutoring prompt without revealing the grading rubric. " +
             "<strong>Eduardo-27B</strong> ranks <strong>#3 overall (0.629)</strong> and <strong>#1 open-weight</strong>, outperforming Gemini 4 Argon, GPT-6 Sol, Claude Opus 5.5, and DeepSeek V4 Pro.";
         } else {
           tmPromptNote.innerHTML =
-            "<strong>Evaluation-aware prompt:</strong> Embeds the grading rubric directly in the system prompt, measuring rubric-following rather than default teaching behavior. " +
-            "We report both settings transparently; Eduardo-27B remains the top open-weight model (0.710 vs. DeepSeek V4 Pro 0.666).";
+            "<strong>Evaluation-aware (&ldquo;upper limit&rdquo; &mdash; grading rubric in prompt):</strong> Explicitly tells the model the exact evaluation checklist (scaffolding, rigor, avoiding over-scaffolding) inside the system prompt, measuring rubric compliance rather than natural out-of-the-box teaching. " +
+            "We report both settings transparently; Eduardo-27B still leads all open-weight models (0.710 vs. DeepSeek V4 Pro 0.666).";
         }
       }
     }

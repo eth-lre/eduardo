@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tutoring API — Eduardo</title>
-  <meta name="description" content="Eduardo Tutoring API powered by The Assistance Dilemma (arXiv:2610.06446): #1 open-weight model on TutorMoments under plain prompting, 4x faster than Qwen3.8-27B.">
+  <meta name="description" content="Eduardo Tutoring API powered by The Assistance Dilemma (arXiv:2610.06446): #1 open-weight model on TutorMoments out-of-the-box, 4x faster than Qwen3.8-27B.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23181818'/%3E%3Crect x='15' y='16' width='34' height='6' rx='1.5' fill='%23ffffff'/%3E%3Crect x='15' y='29' width='24' height='6' rx='1.5' fill='%23ffffff' opacity='.75'/%3E%3Crect x='15' y='42' width='14' height='6' rx='1.5' fill='%230155bf'/%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,7 +62,7 @@
         <div class="facts-row">
           <div>
             <div class="fact-val tabular">#3 Overall</div>
-            <div class="fact-lbl">#1 open-weight on TutorMoments (plain prompt)</div>
+            <div class="fact-lbl">#1 open-weight on TutorMoments (out-of-the-box)</div>
           </div>
           <div>
             <div class="fact-val tabular">0.904</div>
@@ -125,7 +125,7 @@
           <summary>Real Transcript from TutorMoments (Eduardo-27B vs. Qwen3.8-27B)</summary>
           <div class="deep-body">
             <p class="small">
-              Unedited excerpt from Appendix G of <em>The Assistance Dilemma</em> (plain prompt, no rubric).
+              Unedited excerpt from Appendix G of <em>The Assistance Dilemma</em> (out-of-the-box plain prompt, no rubric).
               Task: identify whether Katie&rsquo;s sequence (+2 each step) or Tom&rsquo;s (&times;2 each step) is arithmetic.
             </p>
             <div class="two-col" style="margin-top:1rem;">
@@ -176,18 +176,18 @@
       <div class="wrap-wide">
         <div class="wrap" style="padding:0;margin-left:0;margin-bottom:1.5rem;">
           <p class="eyebrow">TutorMoments Benchmark</p>
-          <h2>Best open-weight tutor under plain prompting.</h2>
+          <h2>Best open-weight tutor out-of-the-box.</h2>
           <p>
-            In realistic deployments, a tutor should perform well with a simple, plain prompt &mdash; without
-            embedding the evaluation rubric inside the prompt. Under plain prompting, <strong>Eduardo-27B</strong>
-            ranks <strong>#3 overall</strong> and <strong>#1 among open-weight models</strong>.
+            In real classrooms, a tutor should teach well <strong>out-of-the-box</strong> &mdash; with a simple
+            default prompt, without being handed the evaluation rubric. Under out-of-the-box prompting,
+            <strong>Eduardo-27B</strong> ranks <strong>#3 overall</strong> and <strong>#1 among open-weight models</strong>.
           </p>
         </div>
 
         <div class="table-controls">
           <div class="seg" role="tablist" aria-label="TutorMoments prompt setting">
-            <button class="active" id="tmTabPlain" role="tab" aria-selected="true">Plain Prompt (Default)</button>
-            <button id="tmTabEval" role="tab" aria-selected="false">Evaluation-Aware Prompt</button>
+            <button class="active" id="tmTabPlain" role="tab" aria-selected="true">Out-of-the-box (plain prompt)</button>
+            <button id="tmTabEval" role="tab" aria-selected="false">Evaluation-aware (&ldquo;upper limit&rdquo; &mdash; grading rubric given)</button>
           </div>
           <label class="small muted" style="display:inline-flex;align-items:center;gap:0.45rem;cursor:pointer;">
             <input type="checkbox" id="tmOpenOnly"> Open-weight models only
